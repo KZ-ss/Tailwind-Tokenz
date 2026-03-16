@@ -53,6 +53,21 @@ Open the URL shown in the terminal to see the Pricing page. Change a token in `s
 
 ---
 
+## Dark theme
+
+This project supports **light** and **dark** themes by overriding the same tokens in `src/index.css`.
+
+- **How to switch (in the UI)**: click the **Theme** button on the page (it persists to `localStorage`).
+- **How to switch (manually)**: set the attribute on the root element:
+
+```html
+<html data-theme="dark">
+```
+
+Use `data-theme="light"` to switch back.
+
+---
+
 ## Project structure
 
 All application code lives in **`src/`**:

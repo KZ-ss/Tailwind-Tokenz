@@ -38,6 +38,12 @@
   --color-cream-300: #D8D6CE;
   --color-ink:       #26251e;
   --color-ink-50:    rgba(38, 37, 30, 0.5);
+  --color-night-950: #0b0c0f;
+  --color-night-900: #12141a;
+  --color-night-800: #1d212b;
+  --color-night-700: #2a3040;
+  --color-cream-100-60: rgba(242, 241, 237, 0.60);
+  --color-cream-100-72: rgba(242, 241, 237, 0.72);
 
   /* ── Semantic — purpose-based, reference primitives ──
    * These are the tokens you use in components.
@@ -57,6 +63,7 @@
    * e.g. --color-btn-primary → bg-btn-primary, hover:bg-btn-primary-hover */
   --color-btn-primary:         var(--color-action-primary);
   --color-btn-primary-hover:   var(--color-action-primary-hover);
+  --color-btn-primary-foreground: #fff;
   --color-btn-secondary:       var(--color-action-secondary);
   --color-btn-secondary-hover: var(--color-action-secondary-hover);
 
@@ -64,4 +71,35 @@
    * --font-{name} → font-{name}
    * e.g. --font-sans → font-sans (applied on <body> in index.html) */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ── Dark theme ──
+ * Switch themes by setting: <html data-theme="dark"> (or "light").
+ * We override the same semantic/component tokens so existing classes (bg-surface, bg-card, bg-btn-primary, etc.) automatically update. */
+:root {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Semantic */
+  --color-surface:        var(--color-night-950);
+  --color-card:           var(--color-night-900);
+  --color-text-primary:   var(--color-cream-100);
+  --color-text-muted:     var(--color-cream-100-60);
+  --color-text-secondary: var(--color-cream-100-72);
+
+  /* Actions */
+  --color-action-primary:         var(--color-cream-100);
+  --color-action-primary-hover:   var(--color-cream-200);
+  --color-action-secondary:       var(--color-night-800);
+  --color-action-secondary-hover: var(--color-night-700);
+
+  /* Component */
+  --color-btn-primary:            var(--color-action-primary);
+  --color-btn-primary-hover:      var(--color-action-primary-hover);
+  --color-btn-primary-foreground: var(--color-gray-900);
+  --color-btn-secondary:          var(--color-action-secondary);
+  --color-btn-secondary-hover:    var(--color-action-secondary-hover);
 }
